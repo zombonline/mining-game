@@ -1,30 +1,20 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class PlayerAim : MonoBehaviour
 {
+    [SerializeField] private float angleOffset = 0f;
     [SerializeField] Transform aimTransform;
-    [SerializeField] float turnSpeed = 720f;
-
-    Camera cam;
-
-    void Awake()
-    {
-        cam = Camera.main;
-    }
 
     void Update()
     {
-        var mouse = Mouse.current;
-        if (mouse == null) return;
+        if (SceneContext.Player == null || SceneContext.Player.Movement == null) return;
 
-        Vector2 mouseWorld = cam.ScreenToWorldPoint(mouse.position.ReadValue());
-        Vector2 diff = mouseWorld - (Vector2)aimTransform.position;
+        Vector2 moveDir = SceneContext.Player.Movement.GetMovementDir();
 
-        if (diff.sqrMagnitude < 0.01f) return;
-
-        float targetAngle = Mathf.Atan2(diff.y, diff.x) * Mathf.Rad2Deg - 90f;
-        float newAngle = Mathf.MoveTowardsAngle(aimTransform.eulerAngles.z, targetAngle, turnSpeed * Time.deltaTime);
-        aimTransform.rotation = Quaternion.Euler(0f, 0f, newAngle);
+        if (moveDir.sqrMagnitude > 0.01f)
+        {
+            float angle = Mathf.Atan2(moveDir.y, moveDir.x) * Mathf.Rad2Deg + angleOffset;
+            aimTransform.rotation = Quaternion.Euler(0f, 0f, angle);
+        }
     }
 }

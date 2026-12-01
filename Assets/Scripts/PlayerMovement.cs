@@ -32,6 +32,11 @@ public class PlayerMovement : MonoBehaviour
         movementDir = input.normalized;
     }
 
+    public Vector2 GetMovementDir()
+    {
+        return movementDir;
+    }
+
     void FixedUpdate()
     {
         rb.MovePosition(rb.position + movementDir * moveSpeed.Value * Time.fixedDeltaTime);

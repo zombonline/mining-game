@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [System.Serializable]
-public struct BlockData
+public class BlockData
 {
     public SOBlockType blockType;
     public float damage;
@@ -101,11 +101,19 @@ public class BlockWorld : MonoBehaviour
             blocks.Add(blockPos, new BlockData(blockType, oreType, unstable));
     }
 
+    public BlockData GetBlockAt(Vector2Int blockPos)
+    {
+        if (!blocks.TryGetValue(blockPos, out var blockData) || blockData.blockType == null || blockData.blockType.health == -1)
+            return null;
+        return blockData;
+    }
+
 
     public void Hit(Vector2Int blockPos, float hitPoints)
     {
         if (!blocks.TryGetValue(blockPos, out var blockData) || blockData.blockType == null || blockData.blockType.health == -1) 
             return;
+        float currentDamage = 
         blockData.damage += hitPoints * SceneContext.Player.Stats.GetStat(PlayerStats.StatKey.DamageBase).Value;
         Debug.Log("Hit at" + blockPos + " Damage now: " + blockData.damage);
         blocks[blockPos] = blockData;

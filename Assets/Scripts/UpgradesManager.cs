@@ -42,7 +42,10 @@ public class UpgradesManager : MonoBehaviour
 
     public void SetUsed(SOUpgradeDefinition upgrade)
     {
-        unlockedUpgrades[upgrade] += 1;
+        if (unlockedUpgrades.ContainsKey(upgrade))
+            unlockedUpgrades[upgrade] += 1;
+        else
+            unlockedUpgrades.Add(upgrade, 1);
     }
 
 }

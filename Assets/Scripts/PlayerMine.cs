@@ -61,7 +61,7 @@ public class PlayerMine : MonoBehaviour
 
     void Update()
     {
-        var heldThisFrame = Mouse.current.leftButton.isPressed;
+        var heldThisFrame = Keyboard.current.spaceKey.isPressed;
         if (held != heldThisFrame)
             heldStateChanged?.Invoke(heldThisFrame);
         held = heldThisFrame;
