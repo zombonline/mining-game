@@ -732,7 +732,7 @@ Transform:
   m_GameObject: {fileID: 341333579}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2, z: 0}
+  m_LocalPosition: {x: 0, y: -5, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -944,6 +944,18 @@ MonoBehaviour:
   - key: 10
     value:
       baseValue: 2
+      modifiers: []
+  - key: 11
+    value:
+      baseValue: 0
+      modifiers: []
+  - key: 12
+    value:
+      baseValue: 0
+      modifiers: []
+  - key: 13
+    value:
+      baseValue: 0
       modifiers: []
 --- !u!114 &341333593
 MonoBehaviour:
@@ -462122,7 +462134,7 @@ Transform:
   m_GameObject: {fileID: 517677714}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2, z: -10}
+  m_LocalPosition: {x: 0, y: -5, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -462274,7 +462286,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2, z: -10}
+  m_LocalPosition: {x: 0, y: -5, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -525247,7 +525259,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   levelSettings: {fileID: 11400000, guid: ebfb2ffa0e708b44f93542149e5303d7, type: 2}
-  barrierY: -10
+  barrierY: -500
   highestPlayerY: 0
 --- !u!1 &1974655570
 GameObject:
@@ -525282,6 +525294,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9dcf51a852605664cafad8c2790331c0, type: 2}
   - {fileID: 11400000, guid: 63869570be0048b47b5fbba936a89a90, type: 2}
   - {fileID: 11400000, guid: 094795d2b256c6a4c9eecdd85cd62825, type: 2}
+  - {fileID: 11400000, guid: 5d0ad0557244d8a238e3d0ca77f9a8cb, type: 2}
+  - {fileID: 11400000, guid: 96fce96ad2bf76886822672084b4de3f, type: 2}
+  - {fileID: 11400000, guid: ad1990fd9fea891008c3d5f1a2804eed, type: 2}
 --- !u!4 &1974655572
 Transform:
   m_ObjectHideFlags: 0
@@ -525538,6 +525553,7 @@ GameObject:
   - component: {fileID: 2072435630}
   - component: {fileID: 2072435629}
   - component: {fileID: 2072435631}
+  - component: {fileID: 2072435632}
   m_Layer: 0
   m_Name: Abilities
   m_TagString: Untagged
@@ -525585,8 +525601,27 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   secondsBetween: 6
-  damage: 1
-  radius: 1
+  damage: 8
+  radius: 2
+--- !u!114 &2072435632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2072435628}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f677e55ad3e9e81dd8c9deaa97f538f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  damage: 8
+  blastRadius: 1
+  timeBetween: 6
+  radius: 90
+  maxDistance: 4
+  minDistance: 2
+  amountToThrow: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

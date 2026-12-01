@@ -20,7 +20,12 @@ public class PlayerStats : MonoBehaviour
         HealthRegen,
 
         XPMultiplier,
-        XPMagnetiseDistance
+        XPMagnetiseDistance,
+
+        //ENABLE ABILITIES (SET TO 1 BY A MODIFIER)
+        AbilityShockwaveEnabled,
+        AbilityUnstableBlockEnabled,
+        AbilityDemolitionEnabled,
     }
 
     [SerializeField] private Dictionary<StatKey, ModifiedFloat> stats = new Dictionary<StatKey, ModifiedFloat>();

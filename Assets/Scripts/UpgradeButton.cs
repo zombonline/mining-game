@@ -20,6 +20,7 @@ public class UpgradeButton : MonoBehaviour
     public void OnButtonPress()
     {
         upgrade.Apply(SceneContext.Player);
+        SceneContext.UpgradesManager.SetUsed(upgrade);
         buttonPressed?.Invoke();
     }
 

@@ -13,6 +13,7 @@ public class PlayerXp : MonoBehaviour
         {
             currentXp = currentXp - xpRequired;
             currentLevel += 1;
+            xpRequired = Mathf.FloorToInt(xpRequired * 1.15f);
             onLevelUp?.Invoke(currentLevel);
         }
     }

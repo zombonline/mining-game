@@ -2,13 +2,6 @@ using UnityEngine;
 
 public class AbilityUnstableBlock : MonoBehaviour
 {
-    private static readonly Vector2Int[] cardinalDirections =
-    {
-        Vector2Int.up,
-        Vector2Int.down,
-        Vector2Int.left,
-        Vector2Int.right
-    };
 
     private void OnEnable()
     {
@@ -22,9 +15,11 @@ public class AbilityUnstableBlock : MonoBehaviour
 
     private void HandleBlockDestroyed(BlockData blockData,Vector2Int blockPos)
     {
+        if(SceneContext.Player.Stats.GetStat(PlayerStats.StatKey.AbilityUnstableBlockEnabled).Value < 1f)
+            return;
         if (!blockData.unstable)
             return;
-        foreach (Vector2Int dir in cardinalDirections)
+        foreach (Vector2Int dir in AbilityHelpers.cardinalDirections)
         {
             for (int distance = 1; distance <= 3; distance++)
             {
